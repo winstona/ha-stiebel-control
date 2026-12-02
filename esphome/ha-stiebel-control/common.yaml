@@ -207,7 +207,7 @@ mqtt:
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received FESTWERT_HEIZUNGSBETRIEB command: %s", x.c_str());
-            publishWritableNumberDiscovery(writableNumbers[0]);
+            publishWritableNumberDiscovery(writableNumbers[1]);
             const char* value = x.c_str();
             writeConfiguredSignal(cm_manager, "FESTWERT_HEIZUNGSBETRIEB", value);
 
@@ -217,7 +217,7 @@ mqtt:
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received EINSTELL_SPEICHERSOLLTEMP (Kessel CANB) command: %s", x.c_str());
-            publishWritableNumberDiscovery(writableNumbers[0]);
+            publishWritableNumberDiscovery(writableNumbers[2]);
             const char* value = x.c_str();
             writeConfiguredSignal(cm_kessel_canb, "EINSTELL_SPEICHERSOLLTEMP", value);
 
@@ -225,7 +225,7 @@ mqtt:
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received EINSTELL_SPEICHERSOLLTEMP command: %s", x.c_str());
-            publishWritableNumberDiscovery(writableNumbers[0]);
+            publishWritableNumberDiscovery(writableNumbers[2]);
             const char* value = x.c_str();
             writeConfiguredSignal(cm_manager, "EINSTELL_SPEICHERSOLLTEMP", value);
 
@@ -233,7 +233,7 @@ mqtt:
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received EINSTELL_SPEICHERSOLLTEMP2 (Kessel CANB) command: %s", x.c_str());
-            publishWritableNumberDiscovery(writableNumbers[1]);
+            publishWritableNumberDiscovery(writableNumbers[3]);
             const char* value = x.c_str();
             writeConfiguredSignal(cm_kessel_canb, "EINSTELL_SPEICHERSOLLTEMP2", value);
 
@@ -241,9 +241,18 @@ mqtt:
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received EINSTELL_SPEICHERSOLLTEMP2 command: %s", x.c_str());
-            publishWritableNumberDiscovery(writableNumbers[1]);
+            publishWritableNumberDiscovery(writableNumbers[3]);
             const char* value = x.c_str();
             writeConfiguredSignal(cm_manager, "EINSTELL_SPEICHERSOLLTEMP2", value);
+
+    - topic: heatingpump/KESSEL/HILFSKESSELSOLL/set
+      then:
+        - lambda: |-
+            ESP_LOGI("MQTT_CMD", "Received HILFSKESSELSOLL command: %s", x.c_str());
+            publishWritableNumberDiscovery(writableNumbers[4]);
+            const char* value = x.c_str();
+            writeConfiguredSignal(cm_kessel, "HILFSKESSELSOLL", x.c_str());
+
 
     # WPL9 compatibility: keep existing KESSEL command topics usable.
     - topic: heatingpump/KESSEL/EINSTELL_SPEICHERSOLLTEMP/set
