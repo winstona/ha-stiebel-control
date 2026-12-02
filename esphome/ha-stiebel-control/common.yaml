@@ -251,7 +251,7 @@ mqtt:
             ESP_LOGI("MQTT_CMD", "Received HILFSKESSELSOLL command: %s", x.c_str());
             publishWritableNumberDiscovery(writableNumbers[4]);
             const char* value = x.c_str();
-            writeConfiguredSignal(cm_kessel, "HILFSKESSELSOLL", x.c_str());
+            writeConfiguredSignal(cm_manager, "HILFSKESSELSOLL", x.c_str());
 
 
     # WPL9 compatibility: keep existing KESSEL command topics usable.
