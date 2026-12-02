@@ -195,6 +195,15 @@ mqtt:
     # (0x201) gehalten. Das writable number-Feld erscheint dort am KESSEL_CANB-Geraet
     # und nutzt den Topic heatingpump/KESSEL_CANB/.../set. Fuer andere Modelle
     # bleibt der MANAGER-Topic aktiv. Beide Topics werden abonniert.
+    - topic: heatingpump/MANAGER/KESSELSOLLTEMP/set
+      then:
+        - lambda: |-
+            ESP_LOGI("MQTT_CMD", "Received KESSELSOLLTEMP command: %s", x.c_str());
+            publishWritableNumberDiscovery(writableNumbers[0]);
+            const char* value = x.c_str();
+            writeConfiguredSignal(cm_manager, "KESSELSOLLTEMP", value);
+
+
     - topic: heatingpump/KESSEL_CANB/EINSTELL_SPEICHERSOLLTEMP/set
       then:
         - lambda: |-
