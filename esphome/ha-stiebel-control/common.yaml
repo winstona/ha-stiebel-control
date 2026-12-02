@@ -201,7 +201,7 @@ mqtt:
             ESP_LOGI("MQTT_CMD", "Received KESSELSOLLTEMP command: %s", x.c_str());
             publishWritableNumberDiscovery(writableNumbers[0]);
             const char* value = x.c_str();
-            writeConfiguredSignal(cm_manager, "KESSELSOLLTEMP", value);
+            writeConfiguredSignal(cm_kessel, "KESSELSOLLTEMP", value);
 
     - topic: heatingpump/MANAGER/FESTWERT_HEIZUNGSBETRIEB/set
       then:
