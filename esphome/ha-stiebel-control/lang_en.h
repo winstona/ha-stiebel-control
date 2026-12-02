@@ -24,6 +24,8 @@
 #define LNAME_BRENNER                          "Boiler"
 #undef  LNAME_KESSELSOLLTEMP
 #define LNAME_KESSELSOLLTEMP                   "Boiler Target Temperature"
+#undef  LNAME_FESTWERT_HEIZUNGSBETRIEB
+#define LNAME_FESTWERT_HEIZUNGSBETRIEB         "Fixed Value Operation Temperature"
 #undef  LNAME_SPEICHERSOLLTEMP
 #define LNAME_SPEICHERSOLLTEMP                 "Storage Target Temperature"
 #undef  LNAME_RAUMSOLLTEMP_I
