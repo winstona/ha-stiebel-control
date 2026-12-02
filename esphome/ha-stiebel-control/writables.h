@@ -54,6 +54,10 @@ static const WritableNumberConfig writableNumbers[] = {
     // einfach hier lassen und im Dashboard ausblenden.
     // ============================================================
 
+    // Buffer storage target temperature ()
+    {"KESSELSOLLTEMP", LNAME_KESSELSOLLTEMP,
+     cm_manager, 20.0, 60.0, 1.0, "°C", "mdi:thermometer-high", "temperature"},
+
     // Primary storage target temperature (WW-Solltemperatur)
     {"EINSTELL_SPEICHERSOLLTEMP", LNAME_NUM_SPEICHERSOLLTEMP,
      cm_manager, 20.0, 60.0, 1.0, "°C", "mdi:thermometer-high", "temperature"},
