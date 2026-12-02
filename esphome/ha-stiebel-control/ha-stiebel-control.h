@@ -319,7 +319,7 @@ static const WritableNumberConfig writableNumbers[] = {
 
     // Buffer storage target temperature ()
     {"HILFSKESSELSOLL", LNAME_HILFSKESSELSOLL,
-     cm_manager, 20.0, 60.0, 1.0, "°C", "mdi:thermometer-high", "temperature"},
+     cm_kessel, 20.0, 60.0, 1.0, "°C", "mdi:thermometer-high", "temperature"},
 
 
     // SG Ready boost temperatures (not real CAN signals, handled internally)
