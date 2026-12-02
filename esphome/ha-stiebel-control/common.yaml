@@ -245,7 +245,7 @@ mqtt:
             const char* value = x.c_str();
             writeConfiguredSignal(cm_manager, "EINSTELL_SPEICHERSOLLTEMP2", value);
 
-    - topic: heatingpump/KESSEL/HILFSKESSELSOLL/set
+    - topic: heatingpump/MANAGER/HILFSKESSELSOLL/set
       then:
         - lambda: |-
             ESP_LOGI("MQTT_CMD", "Received HILFSKESSELSOLL command: %s", x.c_str());
